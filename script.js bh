@@ -1,0 +1,44 @@
+// script.js - Interactivity & small UX helpers
+
+// Nav toggle for mobile
+const navToggle = document.querySelector('.nav-toggle');
+const nav = document.getElementById('nav');
+if (navToggle && nav) {
+  navToggle.addEventListener('click', () => {
+    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+    nav.style.display = expanded ? 'none' : 'flex';
+  });
+}
+
+// Fade-in reveal on scroll (uses IntersectionObserver)
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('section, .cards, .project, .hero-inner').forEach(el => observer.observe(el));
+
+// Project source placeholder handler
+document.querySelectorAll('.btn-link').forEach(btn => {
+  btn.addEventListener('click', (ev) => {
+    ev.preventDefault();
+    const url = btn.dataset.sourceUrl;
+    if (url && url !== '#') {
+      window.open(url, '_blank');
+    } else {
+      // Friendly UX hint for placeholders
+      alert('Project source link placeholder — update with your repository URL.');
+    }
+  });
+});
+
+// Set current year in footer
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// Keyboard focus indicator for accessibility
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') document.body.classList.add('show-focus');
+});
